@@ -8,10 +8,13 @@ A JavaFX application that processes meeting videos, audio files, or transcripts 
 ## Features
 
 - 📹 **Multi-format Input**: Support for video, audio, and text transcripts
-- 🤖 **AI-Powered**: Integrates with AI models (OpenAI, Claude, etc.) for intelligent content extraction
+- 🤖 **AI-Powered**: Integrates with AI models (OpenAI, Claude, Azure, localhost) for intelligent content extraction
+- 🎙️ **Audio/Video Transcription**: Automatically converts media files to text using OpenAI Whisper
 - 📝 **MOM Generation**: Automatically creates structured meeting minutes
-- ✅ **Task Extraction**: Identifies and organizes action items
-- 📖 **User Story Creation**: Generates user stories from meeting discussions
+- ✅ **Task Extraction**: Identifies and organizes action items with priorities
+- 📖 **User Story Creation**: Generates agile user stories from meeting discussions
+- ⚙️ **Configurable API Keys**: Built-in settings dialog for managing API credentials
+- 🔗 **JIRA Integration**: Optional integration to push tasks directly to JIRA (UI ready)
 - 💾 **Export Options**: Save as JSON, PDF, or text formats
 
 ## Prerequisites
@@ -28,10 +31,10 @@ A JavaFX application that processes meeting videos, audio files, or transcripts 
    $env:Path="$env:JAVA_HOME\bin;$env:Path"
    ```
 
-2. **Configure AI API**:
-   - Edit `src/main/resources/application.properties`
-   - Replace `YOUR_OPENAI_API_KEY_HERE` with your actual API key
-   - Or configure for Anthropic Claude or Azure OpenAI
+2. **Configure AI API** (Optional - can be done via UI):
+   - Edit `src/main/resources/application.properties`, OR
+   - Use the built-in Settings dialog after launching the app
+   - Supports: OpenAI, Anthropic Claude, Azure OpenAI, or localhost endpoints
 
 3. **Build the project**:
    ```bash
@@ -77,21 +80,70 @@ meeting-mom-app/
 
 ## Usage
 
+### Quick Start
+
 1. **Launch the application**
-2. **Select input type**: Video, Audio, or Transcript
-3. **Upload file** or paste transcript text
-4. **Click "Process"** to analyze with AI
-5. **Review and edit** generated MOM, tasks, and stories
-6. **Export** results in your preferred format
+   ```bash
+   java -jar target/meeting-mom-app-1.0.0.jar
+   ```
+
+2. **Configure API Keys** (first time):
+   - Go to `Settings → Configure API Keys...`
+   - Select your AI provider (OpenAI, Anthropic, Azure, or localhost)
+   - Enter your API key and other required information
+   - Click "Save"
+
+3. **Process a Meeting**:
+   - **Option A - Text Transcript**:
+     - Select "Text Transcript" radio button
+     - Paste transcript or load from file
+   - **Option B - Audio/Video**:
+     - Select "Audio File" or "Video File" radio button
+     - Click "Choose File" and select your media file
+     - Supported formats: MP3, MP4, WAV, M4A, WebM, MOV, AVI
+   - Enter a meeting title
+   - Click "Process Meeting"
+
+4. **Review Results**:
+   - View Minutes of Meeting in the MOM tab
+   - Check extracted tasks in the Tasks tab
+   - Review generated user stories in the User Stories tab
+
+### Test Files
+
+Sample files are available in the `test/` directory:
+- `sample-transcript.txt` - Example meeting transcript
+- `test-meeting.wav` - Generated test audio file
+- See `test/README.md` for detailed testing instructions
 
 ## AI Integration
 
 The application supports multiple AI providers:
-- **OpenAI GPT-4**: Set `ai.provider=openai` and `ai.openai.api-key=your-key`
-- **Anthropic Claude**: Set `ai.provider=anthropic` and `ai.anthropic.api-key=your-key`
-- **Azure OpenAI**: Set `ai.provider=azure` with appropriate Azure credentials
 
-Configure in `application.properties`.
+### OpenAI
+- **Models**: GPT-4, GPT-4-turbo, GPT-3.5-turbo
+- **Required**: API key from https://platform.openai.com/
+- **Transcription**: Supports Whisper for audio/video files
+
+### Anthropic Claude
+- **Models**: Claude 3.5 Sonnet, Claude 3 Opus
+- **Required**: API key from https://console.anthropic.com/
+- **Note**: Text processing only (no transcription)
+
+### Azure OpenAI
+- **Models**: Your deployed models
+- **Required**: API key, endpoint URL, deployment name
+- **Note**: Transcription support depends on your deployment
+
+### Localhost
+- **Models**: Any OpenAI-compatible local endpoint
+- **Default**: http://localhost:4000/v1/chat/completions
+- **Use Case**: GitHub Copilot models, Ollama, LM Studio, etc.
+
+Configuration can be done via:
+1. **UI Settings Dialog** (Recommended): Settings → Configure API Keys...
+2. **Config File**: `~/.meetingmom/config.properties`
+3. **Application Properties**: `src/main/resources/application.properties`
 
 ## Building Executable JAR
 
