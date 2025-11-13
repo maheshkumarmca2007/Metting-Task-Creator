@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.meetingmom.controller.MainController"
+            prefHeight="800.0" prefWidth="1200.0">
+
+    <!-- Top Bar -->
+    <top>
+        <VBox styleClass="header">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+            <Label text="Meeting MOM Generator" styleClass="app-title"/>
+            <Label fx:id="statusLabel" text="Ready" styleClass="status-label"/>
+        </VBox>
+    </top>
+
+    <!-- Main Content -->
+    <center>
+        <SplitPane dividerPositions="0.5" orientation="HORIZONTAL">
+            <!-- Left Panel - Input -->
+            <VBox spacing="10" styleClass="panel">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+                
+                <Label text="Meeting Input" styleClass="section-title"/>
+                
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Meeting Title:"/>
+                    <TextField fx:id="meetingTitleField" promptText="Enter meeting title" HBox.hgrow="ALWAYS"/>
+                </HBox>
+
+                <Label text="Transcript:"/>
+                <TextArea fx:id="transcriptArea" 
+                          promptText="Paste meeting transcript here or load from file..."
+                          wrapText="true"
+                          VBox.vgrow="ALWAYS"/>
+
+                <HBox spacing="10" alignment="CENTER">
+                    <Button fx:id="loadTranscriptButton" text="Load Transcript File" onAction="#handleLoadTranscript"/>
+                    <Button fx:id="processButton" text="Process Meeting" onAction="#handleProcess" styleClass="primary-button"/>
+                    <ProgressIndicator fx:id="progressIndicator" visible="false" maxWidth="30" maxHeight="30"/>
+                </HBox>
+            </VBox>
+
+            <!-- Right Panel - Output -->
+            <VBox spacing="10" styleClass="panel">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+
+                <Label text="Generated Output" styleClass="section-title"/>
+
+                <TabPane VBox.vgrow="ALWAYS">
+                    <!-- MOM Tab -->
+                    <Tab text="Minutes of Meeting" closable="false">
+                        <VBox spacing="5">
+                            <padding>
+                                <Insets top="10" right="10" bottom="10" left="10"/>
+                            </padding>
+                            <TextArea fx:id="momArea" 
+                                      wrapText="true" 
+                                      editable="true"
+                                      promptText="Minutes of Meeting will appear here..."
+                                      VBox.vgrow="ALWAYS"/>
+                        </VBox>
+                    </Tab>
+
+                    <!-- Tasks Tab -->
+                    <Tab text="Tasks" closable="false">
+                        <VBox spacing="5">
+                            <padding>
+                                <Insets top="10" right="10" bottom="10" left="10"/>
+                            </padding>
+                            <Label text="Action Items:"/>
+                            <ListView fx:id="taskListView" VBox.vgrow="ALWAYS"/>
+                        </VBox>
+                    </Tab>
+
+                    <!-- User Stories Tab -->
+                    <Tab text="User Stories" closable="false">
+                        <VBox spacing="5">
+                            <padding>
+                                <Insets top="10" right="10" bottom="10" left="10"/>
+                            </padding>
+                            <Label text="Generated User Stories:"/>
+                            <ListView fx:id="storyListView" VBox.vgrow="ALWAYS"/>
+                        </VBox>
+                    </Tab>
+                </TabPane>
+            </VBox>
+        </SplitPane>
+    </center>
+</BorderPane>
