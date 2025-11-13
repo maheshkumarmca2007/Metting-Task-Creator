@@ -59,6 +59,9 @@ public class ConfigDialogController {
     public void initialize() {
         logger.info("Initializing ConfigDialogController");
         
+        // Populate AI provider choices
+        aiProviderComboBox.getItems().addAll("localhost", "openai", "anthropic", "azure");
+        
         // Load current configuration
         loadConfiguration();
         

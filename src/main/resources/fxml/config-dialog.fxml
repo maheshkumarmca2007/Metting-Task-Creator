@@ -6,6 +6,7 @@
 
 <VBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.meetingmom.controller.ConfigDialogController"
       spacing="15" prefWidth="600">
     
     <padding>
@@ -18,16 +19,7 @@
     <!-- AI Provider Selection -->
     <VBox spacing="10">
         <Label text="AI Provider:" style="-fx-font-weight: bold;"/>
-        <ComboBox fx:id="aiProviderComboBox" prefWidth="200">
-            <items>
-                <javafx.collections.FXCollections fx:factory="observableArrayList">
-                    <String fx:value="localhost"/>
-                    <String fx:value="openai"/>
-                    <String fx:value="anthropic"/>
-                    <String fx:value="azure"/>
-                </javafx.collections.FXCollections>
-            </items>
-        </ComboBox>
+        <ComboBox fx:id="aiProviderComboBox" prefWidth="200"/>
     </VBox>
 
     <!-- OpenAI Configuration -->
