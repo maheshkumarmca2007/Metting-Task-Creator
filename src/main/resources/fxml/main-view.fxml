@@ -9,14 +9,33 @@
             fx:controller="com.meetingmom.controller.MainController"
             prefHeight="800.0" prefWidth="1200.0">
 
-    <!-- Top Bar -->
+    <!-- Menu Bar -->
     <top>
-        <VBox styleClass="header">
-            <padding>
-                <Insets top="15" right="20" bottom="15" left="20"/>
-            </padding>
-            <Label text="Meeting MOM Generator" styleClass="app-title"/>
-            <Label fx:id="statusLabel" text="Ready" styleClass="status-label"/>
+        <VBox>
+            <MenuBar>
+                <Menu text="File">
+                    <MenuItem text="Load Transcript..." onAction="#handleLoadTranscript"/>
+                    <MenuItem text="Load Video..." onAction="#handleLoadVideo"/>
+                    <MenuItem text="Load Audio..." onAction="#handleLoadAudio"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Exit" onAction="#handleExit"/>
+                </Menu>
+                <Menu text="Settings">
+                    <MenuItem text="Configure API Keys..." onAction="#handleConfigureAPI"/>
+                </Menu>
+                <Menu text="Help">
+                    <MenuItem text="About" onAction="#handleAbout"/>
+                </Menu>
+            </MenuBar>
+            
+            <!-- Top Bar -->
+            <VBox styleClass="header">
+                <padding>
+                    <Insets top="15" right="20" bottom="15" left="20"/>
+                </padding>
+                <Label text="Meeting MOM Generator" styleClass="app-title"/>
+                <Label fx:id="statusLabel" text="Ready" styleClass="status-label"/>
+            </VBox>
         </VBox>
     </top>
 
@@ -36,14 +55,41 @@
                     <TextField fx:id="meetingTitleField" promptText="Enter meeting title" HBox.hgrow="ALWAYS"/>
                 </HBox>
 
-                <Label text="Transcript:"/>
-                <TextArea fx:id="transcriptArea" 
-                          promptText="Paste meeting transcript here or load from file..."
-                          wrapText="true"
-                          VBox.vgrow="ALWAYS"/>
+                <!-- File Input Options -->
+                <VBox spacing="5">
+                    <Label text="Input Source:"/>
+                    <RadioButton fx:id="transcriptRadio" text="Text Transcript" selected="true">
+                        <toggleGroup>
+                            <ToggleGroup fx:id="inputSourceGroup"/>
+                        </toggleGroup>
+                    </RadioButton>
+                    <RadioButton fx:id="videoRadio" text="Video File" toggleGroup="$inputSourceGroup"/>
+                    <RadioButton fx:id="audioRadio" text="Audio File" toggleGroup="$inputSourceGroup"/>
+                </VBox>
+
+                <!-- File Path Display -->
+                <HBox spacing="10" alignment="CENTER_LEFT" fx:id="filePathBox" visible="false" managed="false">
+                    <Label text="Selected File:"/>
+                    <Label fx:id="filePathLabel" text="" style="-fx-text-fill: #27ae60; -fx-font-weight: bold;" HBox.hgrow="ALWAYS"/>
+                </HBox>
+
+                <!-- Transcript Input -->
+                <VBox fx:id="transcriptBox" spacing="5" VBox.vgrow="ALWAYS">
+                    <Label text="Transcript:"/>
+                    <TextArea fx:id="transcriptArea" 
+                              promptText="Paste meeting transcript here or load from file..."
+                              wrapText="true"
+                              VBox.vgrow="ALWAYS"/>
+                </VBox>
+
+                <!-- File Upload Box -->
+                <VBox fx:id="fileUploadBox" spacing="10" alignment="CENTER" visible="false" managed="false" VBox.vgrow="ALWAYS">
+                    <Label text="No file selected" style="-fx-font-size: 14px; -fx-text-fill: #7f8c8d;"/>
+                    <Button fx:id="chooseFileButton" text="Choose File" onAction="#handleChooseFile" styleClass="primary-button"/>
+                    <Label fx:id="transcriptionStatusLabel" text="" style="-fx-text-fill: #3498db; -fx-font-style: italic;"/>
+                </VBox>
 
                 <HBox spacing="10" alignment="CENTER">
-                    <Button fx:id="loadTranscriptButton" text="Load Transcript File" onAction="#handleLoadTranscript"/>
                     <Button fx:id="processButton" text="Process Meeting" onAction="#handleProcess" styleClass="primary-button"/>
                     <ProgressIndicator fx:id="progressIndicator" visible="false" maxWidth="30" maxHeight="30"/>
                 </HBox>

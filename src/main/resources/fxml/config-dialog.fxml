@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      spacing="15" prefWidth="600">
+    
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="API Configuration" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+    <Separator/>
+
+    <!-- AI Provider Selection -->
+    <VBox spacing="10">
+        <Label text="AI Provider:" style="-fx-font-weight: bold;"/>
+        <ComboBox fx:id="aiProviderComboBox" prefWidth="200">
+            <items>
+                <javafx.collections.FXCollections fx:factory="observableArrayList">
+                    <String fx:value="localhost"/>
+                    <String fx:value="openai"/>
+                    <String fx:value="anthropic"/>
+                    <String fx:value="azure"/>
+                </javafx.collections.FXCollections>
+            </items>
+        </ComboBox>
+    </VBox>
+
+    <!-- OpenAI Configuration -->
+    <VBox fx:id="openaiBox" spacing="5" managed="false" visible="false">
+        <Label text="OpenAI Configuration" style="-fx-font-weight: bold;"/>
+        <GridPane hgap="10" vgap="5">
+            <columnConstraints>
+                <ColumnConstraints minWidth="120" prefWidth="120"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            
+            <Label text="API Key:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <PasswordField fx:id="openaiApiKeyField" promptText="sk-..." GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            
+            <Label text="Model:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="openaiModelField" text="gpt-4" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        </GridPane>
+    </VBox>
+
+    <!-- Anthropic Configuration -->
+    <VBox fx:id="anthropicBox" spacing="5" managed="false" visible="false">
+        <Label text="Anthropic Configuration" style="-fx-font-weight: bold;"/>
+        <GridPane hgap="10" vgap="5">
+            <columnConstraints>
+                <ColumnConstraints minWidth="120" prefWidth="120"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            
+            <Label text="API Key:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <PasswordField fx:id="anthropicApiKeyField" promptText="sk-ant-..." GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            
+            <Label text="Model:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="anthropicModelField" text="claude-3-5-sonnet-20241022" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        </GridPane>
+    </VBox>
+
+    <!-- Azure Configuration -->
+    <VBox fx:id="azureBox" spacing="5" managed="false" visible="false">
+        <Label text="Azure OpenAI Configuration" style="-fx-font-weight: bold;"/>
+        <GridPane hgap="10" vgap="5">
+            <columnConstraints>
+                <ColumnConstraints minWidth="120" prefWidth="120"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            
+            <Label text="API Key:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <PasswordField fx:id="azureApiKeyField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            
+            <Label text="Endpoint:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="azureEndpointField" promptText="https://your-resource.openai.azure.com" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            
+            <Label text="Deployment:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <TextField fx:id="azureDeploymentField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        </GridPane>
+    </VBox>
+
+    <!-- Localhost Configuration -->
+    <VBox fx:id="localhostBox" spacing="5" managed="false" visible="false">
+        <Label text="Localhost Configuration" style="-fx-font-weight: bold;"/>
+        <GridPane hgap="10" vgap="5">
+            <columnConstraints>
+                <ColumnConstraints minWidth="120" prefWidth="120"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            
+            <Label text="Endpoint:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="localhostEndpointField" text="http://localhost:4000/v1/chat/completions" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            
+            <Label text="Model:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="localhostModelField" text="gpt-4" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        </GridPane>
+    </VBox>
+
+    <Separator/>
+
+    <!-- JIRA Configuration -->
+    <VBox spacing="10">
+        <Label text="JIRA Integration (Optional)" style="-fx-font-weight: bold;"/>
+        <CheckBox fx:id="jiraEnabledCheckbox" text="Enable JIRA Integration"/>
+        
+        <GridPane fx:id="jiraConfigBox" hgap="10" vgap="5" managed="false" visible="false">
+            <columnConstraints>
+                <ColumnConstraints minWidth="120" prefWidth="120"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            
+            <Label text="JIRA URL:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="jiraUrlField" promptText="https://your-domain.atlassian.net" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            
+            <Label text="Email:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="jiraEmailField" promptText="your-email@company.com" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            
+            <Label text="API Token:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <PasswordField fx:id="jiraApiTokenField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+            
+            <Label text="Project Key:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+            <TextField fx:id="jiraProjectKeyField" promptText="PROJ" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+        </GridPane>
+    </VBox>
+
+    <Separator/>
+
+    <!-- Buttons -->
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button fx:id="testConnectionButton" text="Test Connection" onAction="#handleTestConnection"/>
+        <Button fx:id="saveButton" text="Save" styleClass="primary-button" onAction="#handleSave"/>
+        <Button fx:id="cancelButton" text="Cancel" onAction="#handleCancel"/>
+    </HBox>
+</VBox>
